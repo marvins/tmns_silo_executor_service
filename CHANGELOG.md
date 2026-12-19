@@ -4,6 +4,15 @@ All notable changes to `sil-test-executor-service` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions are pre-release (`0.x`) and not yet semver-committed.
 
+## [0.2.3] — 2026-12-19
+
+### Fixed
+
+- `step_push_image` passes `--tls-verify=false` on `podman push` calls
+  against the plain-HTTP Nexus registry; the flag previously applied
+  only to `podman login`, so pushes failed with
+  "server gave HTTP response to HTTPS client".
+
 ## [0.2.2] — 2026-12-19
 
 ### Fixed

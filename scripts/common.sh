@@ -220,17 +220,17 @@ step_smoke() {
 #-            Step Push Image             -#
 #------------------------------------------#
 step_push_image() {
+    local tls_flag=()
+    [[ "$CONTAINER_TOOL" == podman ]] && tls_flag=( --tls-verify=false )
     if [[ -n "$NEXUS_USER" && -n "$NEXUS_PASSWORD" ]]; then
-        local tls_flag=()
-        [[ "$CONTAINER_TOOL" == podman ]] && tls_flag=( --tls-verify=false )
         printf '%s' "$NEXUS_PASSWORD" | "$CONTAINER_TOOL" login "${tls_flag[@]}" "$REGISTRY" \
             -u "$NEXUS_USER" --password-stdin >/dev/null \
             || log "warn: registry login failed — push may fail"
     fi
     log "pushing image $APP_IMAGE:$VERSION"
-    "$CONTAINER_TOOL" push "$APP_IMAGE:$VERSION"
+    "$CONTAINER_TOOL" push "${tls_flag[@]}" "$APP_IMAGE:$VERSION"
     log "pushed image $APP_IMAGE:$VERSION"
     log "pushing image $APP_IMAGE:latest"
-    "$CONTAINER_TOOL" push "$APP_IMAGE:latest"
+    "$CONTAINER_TOOL" push "${tls_flag[@]}" "$APP_IMAGE:latest"
     log "pushed image $APP_IMAGE:latest"
 }
