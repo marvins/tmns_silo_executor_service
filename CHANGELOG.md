@@ -4,6 +4,16 @@ All notable changes to `sil-test-executor-service` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions are pre-release (`0.x`) and not yet semver-committed.
 
+## [0.2.2] — 2026-12-19
+
+### Fixed
+
+- Runtime image build resolves Nexus PyPI credentials
+  (`NEXUS_USER`/`NEXUS_PASSWORD` from the environment or `.env`) and passes
+  them to the container build as a BuildKit `nexus_netrc` secret, so
+  `pip install` of internal dependencies authenticates without writing
+  credentials into an image layer.
+
 ## [0.2.1] — 2026-12-15
 
 ### Added

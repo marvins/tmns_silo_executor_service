@@ -10,7 +10,8 @@ ARG APP_VERSION
 ARG NEXUS_PYPI_SIMPLE_URL=""
 ARG NEXUS_PYPI_TRUSTED_HOST=""
 COPY dist/*-${APP_VERSION}-py3-none-any.whl /tmp/
-RUN python3.12 -m pip install --no-cache-dir \
+RUN --mount=type=secret,id=nexus_netrc,target=/root/.netrc \
+    python3.12 -m pip install --no-cache-dir \
         ${NEXUS_PYPI_SIMPLE_URL:+--extra-index-url "$NEXUS_PYPI_SIMPLE_URL"} \
         ${NEXUS_PYPI_TRUSTED_HOST:+--trusted-host "$NEXUS_PYPI_TRUSTED_HOST"} \
         /tmp/*.whl && rm -f /tmp/*.whl

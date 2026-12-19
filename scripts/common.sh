@@ -182,11 +182,22 @@ step_push_wheel() {
 #------------------------------------------#
 step_image() {
     log "building runtime image $APP_IMAGE:$VERSION"
+    local secrets=() netrc_tmp="" rc=0
+    if [[ -n "$NEXUS_USER" && -n "$NEXUS_PASSWORD" ]]; then
+        netrc_tmp=$(mktemp)
+        chmod 600 "$netrc_tmp"
+        printf 'machine %s\nlogin %s\npassword %s\n' \
+            "$NEXUS_PYPI_TRUSTED_HOST" "$NEXUS_USER" "$NEXUS_PASSWORD" >"$netrc_tmp"
+        secrets+=( --secret "id=nexus_netrc,src=$netrc_tmp" )
+    fi
     "$CONTAINER_TOOL" build -f "$APP_DIR/container/Containerfile.runtime" \
         --build-arg "APP_VERSION=${VERSION}" \
         --build-arg "NEXUS_PYPI_SIMPLE_URL=${NEXUS_PYPI_SIMPLE_URL}" \
         --build-arg "NEXUS_PYPI_TRUSTED_HOST=${NEXUS_PYPI_TRUSTED_HOST}" \
-        -t "$APP_IMAGE:$VERSION" -t "$APP_IMAGE:latest" "$APP_DIR"
+        ${secrets[@]+"${secrets[@]}"} \
+        -t "$APP_IMAGE:$VERSION" -t "$APP_IMAGE:latest" "$APP_DIR" || rc=$?
+    [[ -n "$netrc_tmp" ]] && rm -f "$netrc_tmp"
+    return "$rc"
 }
 
 # ---- Stage: smoke test ---------------------------------------------------
