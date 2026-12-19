@@ -12,7 +12,7 @@
 #    Author:  Marvin Smith
 #    Date:    11/22/2026
 #
-#    Purpose:  Smoke tests for the sil-test-executor-service CLI —
+#    Purpose:  Smoke tests for the sil-executor-service CLI —
 #              drives the installed console script, mirroring the
 #              container smoke test (`-h` / `--version`).
 
@@ -23,7 +23,7 @@ import subprocess
 
 import pytest
 
-CLI = "sil-test-executor-service"
+CLI = "sil-executor-service"
 
 pytestmark = pytest.mark.skipif(
     shutil.which( CLI ) is None,
@@ -51,7 +51,7 @@ def test_help_flag() -> None:
 
 def test_module_entrypoint() -> None:
     result = subprocess.run(
-        ["python", "-m", "sil_test_executor_service", "--version"],
+        ["python", "-m", "sil_executor_service", "--version"],
         capture_output = True, text = True, timeout = 30
     )
     assert result.returncode == 0

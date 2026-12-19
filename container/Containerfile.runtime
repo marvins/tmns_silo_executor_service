@@ -18,4 +18,4 @@ RUN --mount=type=secret,id=nexus_netrc,target=/root/.netrc \
 
 STOPSIGNAL SIGTERM
 CMD []
-ENTRYPOINT ["python3.12", "-m", "sil_test_executor_service"]
+ENTRYPOINT ["python3.12", "-m", "sil_executor_service"]

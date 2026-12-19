@@ -1,4 +1,4 @@
-#  Ruff configuration — sil-test-executor-service (Python 3.12 baseline).
+#  Ruff configuration — sil-executor-service (Python 3.12 baseline).
 #
 #  Lint-only in practice: `ruff format` normalizes to f(x), which
 #  conflicts with the project convention f( x ); there is no ruff option
@@ -24,4 +24,4 @@ select = [
 [lint.isort]
 # project convention: stdlib, third-party, then project modules
 section-order = ["standard-library", "third-party", "first-party"]
-known-first-party = ["sil_test_executor_service"]
+known-first-party = ["sil_executor_service"]

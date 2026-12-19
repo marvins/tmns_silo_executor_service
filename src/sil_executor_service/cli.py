@@ -12,7 +12,7 @@
 #    Author:  Marvin Smith
 #    Date:    11/21/2026
 #
-#    Purpose:  Command-line entry point for sil-test-executor-service
+#    Purpose:  Command-line entry point for sil-executor-service
 
 """Run the Test Executor Service without executing commands or scripts yet.
 
@@ -32,7 +32,7 @@ from . import __version__, version_details
 
 def main( argv: list[str] | None = None ) -> int:
     parser = argparse.ArgumentParser(
-        prog = "sil-test-executor-service",
+        prog = "sil-executor-service",
         description = "SIL Test Executor Service — runs subsystem commands "
                       "and test-event scripts (stub)."
     )

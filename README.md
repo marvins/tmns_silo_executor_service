@@ -1,4 +1,4 @@
-# sil-test-executor-service
+# sil-executor-service
 
 Terminus-SILO Test Executor Service — runs manual UI-issued subsystem
 commands and automated test scripts during test events.

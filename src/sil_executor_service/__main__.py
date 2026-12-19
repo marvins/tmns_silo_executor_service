@@ -12,7 +12,7 @@
 #    Author:  Marvin Smith
 #    Date:    11/21/2026
 #
-#    Purpose:  `python -m sil_test_executor_service` entry point
+#    Purpose:  `python -m sil_executor_service` entry point
 
 from .cli import main
 

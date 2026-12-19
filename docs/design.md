@@ -27,7 +27,7 @@ The Control System Service will issue commands to this service by launching an i
 
 ### Launch model — a session IS a container
 
-- "Launching a session" is just a Kubernetes API call: the CSS starts an executor container with the script + parameters passed as container arguments. No TES daemon, no session-management protocol.
+- "Launching a session" is just a Kubernetes API call: the CSS starts an executor container with the script + parameters passed as container arguments. No ES daemon, no session-management protocol.
 - The executor is a container image packaging a pared-down Python runtime + an entrypoint; args = which script to run + its parameters (e.g. payload ID).
 - Session lifecycle == container lifecycle, so the hard parts come free:
     - Completion = container exit status / exit code
@@ -38,7 +38,7 @@ The Control System Service will issue commands to this service by launching an i
 
 ### Session ownership — AD1.1 Phase 2 as the worked example
 
-- The CSS launches a TES session (TES itself is on-demand, launched per session). The session owns the whole orchestration span — e.g. AD1.1 Phase 2, US-3.04 through US-3.21:
+- The CSS launches a ES session (ES itself is on-demand, launched per session). The session owns the whole orchestration span — e.g. AD1.1 Phase 2, US-3.04 through US-3.21:
     - Launch the Ingest Service (via CSS command)
     - Issue the staging-search command to IS
     - Return the payload list toward the UI
@@ -75,7 +75,7 @@ The Control System Service will issue commands to this service by launching an i
 
 ## Optional Courses of Action
 
-### Course 1: Limited script run by the TES
+### Course 1: Limited script run by the ES
 
 - 1: The operator opens the ingest tab on the GUI
 - 2: The operator selects "Start Ingest" button

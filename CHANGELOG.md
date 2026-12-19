@@ -1,8 +1,16 @@
 # Changelog
 
-All notable changes to `sil-test-executor-service` are documented here.
+All notable changes to `sil-executor-service` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions are pre-release (`0.x`) and not yet semver-committed.
+
+## [0.2.4] — 2026-12-19
+
+### Changed
+
+- Renamed from `sil-test-executor-service` to `sil-executor-service`
+  (module `sil_executor_service`, chart, and CLI all renamed) to match
+  the `tmns_silo_executor_service` remote.
 
 ## [0.2.3] — 2026-12-19
 
@@ -74,8 +82,8 @@ versions are pre-release (`0.x`) and not yet semver-committed.
 
 ### Added
 
-- Stub CLI (`sil-test-executor-service`, `python -m
-  sil_test_executor_service`) with `--version`/`-h` for smoke testing.
+- Stub CLI (`sil-executor-service`, `python -m
+  sil_executor_service`) with `--version`/`-h` for smoke testing.
 - Container build chain (`container/` + `scripts/build.sh`): builder
   image → wheel → twine upload to Nexus PyPI → runtime image →
   `--version` smoke test → registry push.

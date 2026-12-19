@@ -12,9 +12,9 @@
 #    Author:  Marvin Smith
 #    Date:    11/21/2026
 #
-#    Purpose:  Public API for sil_test_executor_service
+#    Purpose:  Public API for sil_executor_service
 
-"""sil_test_executor_service: SIL Test Executor Service (stub)."""
+"""sil_executor_service: SIL Test Executor Service (stub)."""
 
 #  Python Standard Libraries
 import tomllib
@@ -46,7 +46,7 @@ def _project_version( distribution: str ) -> str:
         return "0.0.0"
 
 
-__version__ = _project_version( "sil-test-executor-service" )
+__version__ = _project_version( "sil-executor-service" )
 
 
 def get_build_info() -> dict[str, str | bool | None]:
