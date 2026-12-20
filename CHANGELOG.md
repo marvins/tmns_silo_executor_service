@@ -4,6 +4,17 @@ All notable changes to `sil-executor-service` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions are pre-release (`0.x`) and not yet semver-committed.
 
+
+## [0.2.5] — 2026-12-19
+
+### Changed
+
+- Build scripts target the renamed `nexus`/`gitlab` host aliases
+  (the `rpi5` hostname is retired).
+- Image build passes the Nexus `.netrc` via an env-sourced
+  `nexus_netrc` build secret instead of a temp file, so podman no
+  longer leaves `podman-build-secret-*` files in the build tree.
+
 ## [0.2.4] — 2026-12-19
 
 ### Changed

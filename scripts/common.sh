@@ -54,8 +54,8 @@ CONTAINER_TOOL="${CONTAINER_TOOL:-podman}"
 
 # Publish targets — the Nexus Docker registry connector (8082) and the
 # hosted PyPI repo path. Both are plain HTTP on the lab LAN.
-REGISTRY="${REGISTRY:-rpi5:8082}"
-NEXUS_PYPI_URL="${NEXUS_PYPI_URL:-http://rpi5:8081/repository/pypi-internal/}"
+REGISTRY="${REGISTRY:-nexus:8082}"
+NEXUS_PYPI_URL="${NEXUS_PYPI_URL:-http://nexus:8081/repository/pypi-internal/}"
 
 # pip extra index (non-secret) so runtime images can resolve internal
 # wheels such as tmns-silo-types from the hosted Nexus PyPI repository.
@@ -182,21 +182,18 @@ step_push_wheel() {
 #------------------------------------------#
 step_image() {
     log "building runtime image $APP_IMAGE:$VERSION"
-    local secrets=() netrc_tmp="" rc=0
+    local secrets=() netrc_env="" rc=0
     if [[ -n "$NEXUS_USER" && -n "$NEXUS_PASSWORD" ]]; then
-        netrc_tmp=$(mktemp)
-        chmod 600 "$netrc_tmp"
-        printf 'machine %s\nlogin %s\npassword %s\n' \
-            "$NEXUS_PYPI_TRUSTED_HOST" "$NEXUS_USER" "$NEXUS_PASSWORD" >"$netrc_tmp"
-        secrets+=( --secret "id=nexus_netrc,src=$netrc_tmp" )
+        netrc_env=$(printf 'machine %s\nlogin %s\npassword %s\n' \
+            "$NEXUS_PYPI_TRUSTED_HOST" "$NEXUS_USER" "$NEXUS_PASSWORD")
+        secrets+=( --secret "id=nexus_netrc,env=NEXUS_NETRC" )
     fi
-    "$CONTAINER_TOOL" build -f "$APP_DIR/container/Containerfile.runtime" \
+    NEXUS_NETRC="$netrc_env" "$CONTAINER_TOOL" build -f "$APP_DIR/container/Containerfile.runtime" \
         --build-arg "APP_VERSION=${VERSION}" \
         --build-arg "NEXUS_PYPI_SIMPLE_URL=${NEXUS_PYPI_SIMPLE_URL}" \
         --build-arg "NEXUS_PYPI_TRUSTED_HOST=${NEXUS_PYPI_TRUSTED_HOST}" \
         ${secrets[@]+"${secrets[@]}"} \
         -t "$APP_IMAGE:$VERSION" -t "$APP_IMAGE:latest" "$APP_DIR" || rc=$?
-    [[ -n "$netrc_tmp" ]] && rm -f "$netrc_tmp"
     return "$rc"
 }
 

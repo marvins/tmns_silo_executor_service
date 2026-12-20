@@ -2,8 +2,8 @@ apiVersion: v2
 name: sil-executor-service
 description: Terminus-SILO sil-executor-service application chart
 type: application
-version: 0.2.4
-appVersion: "0.2.4"
+version: 0.2.5
+appVersion: "0.2.5"
 dependencies:
   - name: silo-app
     version: "0.1.0"
